@@ -1,0 +1,55 @@
+[gd_scene load_steps=10 format=3 uid="uid://gq737u0ej0le"]
+
+[ext_resource type="Script" uid="uid://b80fjwxcua82i" path="res://wind_bolt.gd" id="1_5dncm"]
+[ext_resource type="Texture2D" uid="uid://cvgud332v7f4o" path="res://Spell Sprites/Wind_Bolt_Frames/Wind Bolt 1.png" id="1_otebf"]
+[ext_resource type="Texture2D" uid="uid://bxysm7a00fuvw" path="res://Spell Sprites/Wind_Bolt_Frames/Wind Bolt 2.png" id="2_5dncm"]
+[ext_resource type="Texture2D" uid="uid://dyyaynddffxuk" path="res://Spell Sprites/Wind_Bolt_Frames/Wind Bolt 3.png" id="3_s3iwq"]
+[ext_resource type="Texture2D" uid="uid://dvyhdyi64q14x" path="res://Spell Sprites/Wind_Bolt_Frames/Wind Bolt 4.png" id="4_ffpoc"]
+[ext_resource type="Texture2D" uid="uid://bjcoqt6ih1urk" path="res://Spell Sprites/Wind_Bolt_Frames/Wind Bolt 5.png" id="5_4r0lj"]
+[ext_resource type="Texture2D" uid="uid://b4jnb3l770tsh" path="res://Spell Sprites/Wind_Bolt_Frames/Wind Bolt 6.png" id="6_j3j54"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_otebf"]
+radius = 7.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5dncm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_otebf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_5dncm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_s3iwq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ffpoc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_4r0lj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_j3j54")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="wind_bolt" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_5dncm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_otebf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_5dncm")
+autoplay = "default"
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_Timer_timeout"]
